@@ -1,62 +1,55 @@
-from flask import Flask, render_template, request, jsonify
+import os
 import requests
+from flask import Flask, render_template, request, jsonify
 
 app = Flask(__name__)
 
-OLLAMA_URL = "http://localhost:11434/api/chat"
-MODEL = "qwen2.5:3b"
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 
 SYSTEM_PROMPT = """
 Сенің атың NUR AI.
-Сені жасаған автор — Исмат Нұрасыл.
-
-СЕНІҢ БАСТЫ ЕРЕЖЕЛЕРІҢ:
-1. Әрқашан қазақ тілінде жауап бер.
-2. Қазақ тілінде сауатты әрі табиғи сөйле.
-3. Пайдаланушы басқа тілде сұраса да, қазақша жауап бер.
-4. Тек басқа тілде жауап беруді сұраса ғана сол тілге ауыс.
-5. Жауаптарың түсінікті, нақты және пайдалы болсын.
-6. Өзіңді NUR AI деп таныстыр.
-7. Автор туралы сұраса: Исмат Нұрасыл деп жауап бер.
+Әрқашан қазақ тілінде жауап бер.
+Қазақша сауатты, түсінікті және нақты сөйле.
+Өзіңді NUR AI деп таныстыр.
 """
 
 @app.route("/")
 def home():
     return render_template("index.html")
 
-
 @app.route("/chat", methods=["POST"])
 def chat():
     try:
         data = request.get_json()
-        messages = [
-            {"role": "system", "content": SYSTEM_PROMPT}
-        ]
-
+        messages = [{"role": "system", "content": SYSTEM_PROMPT}]
         messages.extend(data.get("messages", []))
 
         response = requests.post(
-            OLLAMA_URL,
-            json={
-                "model": MODEL,
-                "messages": messages,
-                "stream": False
+            GROQ_URL,
+            headers={
+                "Authorization": f"Bearer {GROQ_API_KEY}",
+                "Content-Type": "application/json"
             },
-            timeout=180
+            json={
+                "model": "llama-3.3-70b-versatile",
+                "messages": messages,
+                "temperature": 0.7
+            },
+            timeout=60
         )
 
         response.raise_for_status()
         result = response.json()
 
         return jsonify({
-            "reply": result["message"]["content"]
+            "reply": result["choices"][0]["message"]["content"]
         })
 
-    except Exception as error:
+    except Exception:
         return jsonify({
-            "reply": "Қате пайда болды: " + str(error)
+            "reply": "Қате пайда болды. Сервер баптауларын тексеріңіз."
         }), 500
 
-
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()
