@@ -11,7 +11,6 @@ SYSTEM_PROMPT = """
 Сенің атың NUR AI.
 Әрқашан қазақ тілінде жауап бер.
 Қазақша сауатты, түсінікті және нақты сөйле.
-Өзіңді NUR AI деп таныстыр.
 """
 
 @app.route("/")
@@ -21,6 +20,9 @@ def home():
 @app.route("/chat", methods=["POST"])
 def chat():
     try:
+        if not GROQ_API_KEY:
+            return jsonify({"reply": "GROQ_API_KEY табылмады. Render баптауын тексер."}), 500
+
         data = request.get_json()
         messages = [{"role": "system", "content": SYSTEM_PROMPT}]
         messages.extend(data.get("messages", []))
@@ -39,17 +41,16 @@ def chat():
             timeout=60
         )
 
-        response.raise_for_status()
+        if not response.ok:
+            print("GROQ ERROR:", response.status_code, response.text)
+            return jsonify({"reply": "Groq қатесі: " + response.text[:500]}), 500
+
         result = response.json()
+        return jsonify({"reply": result["choices"][0]["message"]["content"]})
 
-        return jsonify({
-            "reply": result["choices"][0]["message"]["content"]
-        })
-
-    except Exception:
-        return jsonify({
-            "reply": "Қате пайда болды. Сервер баптауларын тексеріңіз."
-        }), 500
+    except Exception as error:
+        print("SERVER ERROR:", str(error))
+        return jsonify({"reply": "Сервер қатесі: " + str(error)}), 500
 
 if __name__ == "__main__":
     app.run()
