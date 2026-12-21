@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="kk">
 <head>
 <meta charset="UTF-8">
@@ -6,132 +6,176 @@
 <title>NUR AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#07111f;color:#fff;font-family:Arial,sans-serif}
+body{margin:0;background:#07111f;color:white;font-family:Arial,sans-serif}
 button,input{font:inherit}
 button{cursor:pointer}
-.page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.panel{width:100%;max-width:420px;background:#101f33;border:1px solid #c49b48;border-radius:18px;padding:28px;box-shadow:0 10px 45px #0008}
-.logo{text-align:center;color:#e8bd62;font-size:34px;font-weight:bold;margin-bottom:8px}
-.sub{text-align:center;color:#aab8ca;margin-bottom:25px}
-input{width:100%;padding:14px;margin:7px 0;background:#091626;color:white;border:1px solid #35445a;border-radius:9px;outline:none}
-input:focus{border-color:#d5ad58}
-.mainbtn{width:100%;padding:14px;border:0;border-radius:9px;background:#d5ad58;color:#101827;font-weight:bold;margin-top:12px}
-.switch{text-align:center;color:#d5ad58;cursor:pointer;margin-top:18px}
-.error{color:#ff7777;font-size:13px;margin-top:10px}
-#chatPage{display:none;height:100dvh}
+#chatPage{height:100dvh;display:block}
 .layout{display:flex;height:100%}
-.sidebar{width:260px;background:#0b192b;border-right:1px solid #26364b;padding:18px;display:flex;flex-direction:column}
-.brand{font-size:25px;font-weight:bold;color:#e8bd62;margin:8px 0 24px}
-.newchat,.logout{padding:12px;background:#172941;color:white;border:1px solid #35445a;border-radius:9px;margin-bottom:12px}
+.sidebar{width:270px;background:#0b192b;border-right:1px solid #26364b;padding:17px;display:flex;flex-direction:column}
+.brand{font-size:27px;font-weight:bold;color:#e8bd62;margin:8px 0 24px}
+.newchat,.sidebtn{padding:12px;background:#172941;color:white;border:1px solid #35445a;border-radius:9px;margin-bottom:10px}
 .history{flex:1;overflow:auto}
-.history button{display:block;width:100%;text-align:left;background:none;color:#cbd5e1;border:0;padding:10px;border-radius:7px}
-.history button:hover{background:#172941}
-.admin{color:#e8bd62;font-size:13px;margin-bottom:12px}
+.chatitem{display:flex;gap:4px;margin-bottom:5px}
+.chatopen{flex:1;min-width:0;text-align:left;background:none;color:#cbd5e1;border:0;padding:10px;border-radius:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chatopen:hover{background:#172941}
+.smallbtn{background:#172941;color:#e8bd62;border:1px solid #35445a;border-radius:6px;padding:5px 8px}
+.authArea{border-top:1px solid #26364b;padding-top:13px}
+.authArea button{width:100%;padding:11px;border-radius:8px;margin:4px 0}
+.loginBtn{background:#172941;border:1px solid #d5ad58;color:#e8bd62}
+.registerBtn{background:#d5ad58;color:#101827;border:0;font-weight:bold}
+.userInfo{font-size:12px;color:#aab8ca;margin-bottom:8px;overflow-wrap:anywhere}
 .main{flex:1;display:flex;flex-direction:column;min-width:0}
-.top{padding:17px 22px;border-bottom:1px solid #26364b;color:#e8bd62;font-weight:bold}
+.top{padding:17px 22px;border-bottom:1px solid #26364b;color:#e8bd62;font-weight:bold;display:flex;justify-content:space-between}
 .messages{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:15px}
 .msg{max-width:850px;padding:14px 17px;border-radius:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 .user{align-self:flex-end;background:#193b5e}
 .ai{align-self:flex-start;background:#14253a;border:1px solid #263b55}
 .composer{padding:15px 20px 22px;display:flex;gap:9px;max-width:1000px;width:100%;margin:auto}
-.composer input{margin:0;flex:1;min-width:0}
-.iconbtn{border:1px solid #40516a;background:#14253a;color:#e8bd62;border-radius:9px;padding:0 15px}
+.composer input{margin:0;flex:1;min-width:0;padding:14px;background:#091626;color:white;border:1px solid #35445a;border-radius:9px}
 .send{background:#d5ad58;color:#101827;border:0;border-radius:9px;padding:0 20px;font-weight:bold}
 .note{text-align:center;color:#7f91a8;font-size:11px;padding:0 10px 10px}
+.adminPanel{display:none;background:#0b192b;border-bottom:1px solid #35445a;padding:12px 18px;max-height:230px;overflow:auto}
+.adminTitle{color:#e8bd62;font-weight:bold;margin-bottom:10px}
+.adminUser{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #26364b;font-size:13px}
+.adminUser span{overflow-wrap:anywhere}
+.danger{background:#652e35;color:white;border:0;border-radius:6px;padding:8px}
+.success{background:#245b45;color:white;border:0;border-radius:6px;padding:8px}
+.modal{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:18px;z-index:5}
+.panel{width:100%;max-width:400px;background:#101f33;border:1px solid #c49b48;border-radius:18px;padding:25px}
+.logo{text-align:center;color:#e8bd62;font-size:30px;font-weight:bold;margin-bottom:8px}
+.sub{text-align:center;color:#aab8ca;margin-bottom:20px}
+.panel input{width:100%;padding:13px;margin:6px 0;background:#091626;color:white;border:1px solid #35445a;border-radius:9px}
+.mainbtn{width:100%;padding:13px;border:0;border-radius:9px;background:#d5ad58;color:#101827;font-weight:bold;margin-top:10px}
+.switch{text-align:center;color:#e8bd62;margin-top:15px;cursor:pointer}
+.close{float:right;background:none;color:white;border:0;font-size:22px}
+.error{color:#ff7777;font-size:13px;margin-top:10px}
+.blocked{display:none;position:fixed;inset:0;background:#07111f;align-items:center;justify-content:center;padding:20px;z-index:10}
+.blocked .panel{text-align:center}
 @media(max-width:650px){
-.sidebar{width:75px;padding:10px}
+.sidebar{width:80px;padding:9px}
 .brand{font-size:15px;writing-mode:vertical-rl;margin:10px auto}
-.newchat,.logout{font-size:11px;padding:9px 3px}
-.history button{font-size:10px;padding:8px 2px}
-.admin{font-size:9px;overflow-wrap:anywhere}
+.newchat,.sidebtn{font-size:10px;padding:9px 3px}
+.chatitem{display:block}
+.chatopen{font-size:10px;padding:7px 2px;width:100%}
+.smallbtn{font-size:9px;padding:4px}
+.authArea button{font-size:10px;padding:8px 2px}
+.userInfo{font-size:9px}
 .messages{padding:12px}
 .composer{padding:10px}
+.top{padding:14px;font-size:13px}
 }
 </style>
 </head>
 <body>
 
-<section class="page" id="authPage">
-<div class="panel">
-<div class="logo">NUR AI</div>
-<div class="sub">Жасанды интеллект көмекшісі</div>
-
-<div id="registerBox">
-<input id="regName" placeholder="Атыңыз">
-<input id="regPhone" placeholder="Телефон нөмірі">
-<input id="regPassword" type="password" placeholder="Құпиясөз">
-<input id="regConfirm" type="password" placeholder="Құпиясөзді қайталаңыз">
-<input id="adminCode" type="password" placeholder="ADMIN коды (міндетті емес)">
-<label style="font-size:13px;color:#bdc8d6">
-<input id="robotCheck" type="checkbox" style="width:auto"> Мен робот емеспін
-</label>
-<button class="mainbtn" onclick="register()">Тіркелу</button>
-<div class="switch" onclick="showLogin()">Аккаунтым бар — кіру</div>
-</div>
-
-<div id="loginBox" style="display:none">
-<input id="loginPhone" placeholder="Телефон нөмірі">
-<input id="loginPassword" type="password" placeholder="Құпиясөз">
-<button class="mainbtn" onclick="login()">Кіру</button>
-<div class="switch" onclick="showRegister()">Тіркелу</div>
-</div>
-<div class="error" id="authMessage"></div>
-</div>
-</section>
-
 <section id="chatPage">
 <div class="layout">
+
 <aside class="sidebar">
 <div class="brand">NUR AI</div>
-<div class="admin" id="adminBadge"></div>
 <button class="newchat" onclick="newChat()">＋ Жаңа чат</button>
 <div class="history" id="history"></div>
-<button class="logout" onclick="logout()">Шығу</button>
+
+<div class="authArea">
+<div class="userInfo" id="userInfo">Қонақ режимі</div>
+<button class="loginBtn" id="loginButton" onclick="showAuth('login')">Кіру</button>
+<button class="registerBtn" id="registerButton" onclick="showAuth('register')">Тіркелу</button>
+<button class="sidebtn" id="logoutButton" style="display:none" onclick="logout()">Шығу</button>
+</div>
 </aside>
+
 <main class="main">
-<div class="top">NUR AI — Ақылды көмекші</div>
+<div class="top">
+<span>NUR AI — Ақылды көмекші</span>
+<span id="roleLabel"></span>
+</div>
+
+<div class="adminPanel" id="adminPanel">
+<div class="adminTitle">⚙ Әкімшілік панель — Тіркелген пайдаланушылар</div>
+<div id="usersList">Жүктелуде...</div>
+</div>
+
 <div class="messages" id="messages">
 <div class="msg ai">Сәлем! Мен NUR AI. Саған қалай көмектесе аламын?</div>
 </div>
+
 <div class="composer">
-<button class="iconbtn" onclick="startVoice()" title="Дауыспен енгізу">🎙</button>
 <input id="question" placeholder="Хабарлама жаз..." onkeydown="if(event.key==='Enter')sendMessage()">
 <button class="send" onclick="sendMessage()">➤</button>
-<button class="iconbtn" onclick="speakLast()" title="Дауыстап оқу">🔊</button>
 </div>
 <div class="note">NUR AI кейде қателесуі мүмкін. Маңызды ақпаратты тексеріңіз.</div>
 </main>
 </div>
 </section>
 
+<div class="modal" id="authModal">
+<div class="panel">
+<button class="close" onclick="closeAuth()">×</button>
+<div class="logo">NUR AI</div>
+<div class="sub">Жеке аккаунтыңызға кіріңіз</div>
+
+<div id="registerBox" style="display:none">
+<input id="regName" placeholder="Атыңыз">
+<input id="regPhone" placeholder="Телефон нөмірі">
+<input id="regPassword" type="password" placeholder="Құпиясөз">
+<input id="regConfirm" type="password" placeholder="Құпиясөзді қайталаңыз">
+<input id="adminCode" type="password" placeholder="ADMIN коды (міндетті емес)">
+<button class="mainbtn" onclick="register()">Тіркелу</button>
+<div class="switch" onclick="showAuth('login')">Аккаунтым бар — кіру</div>
+</div>
+
+<div id="loginBox" style="display:none">
+<input id="loginPhone" placeholder="Телефон нөмірі">
+<input id="loginPassword" type="password" placeholder="Құпиясөз">
+<button class="mainbtn" onclick="login()">Кіру</button>
+<div class="switch" onclick="showAuth('register')">Тіркелу</div>
+</div>
+<div class="error" id="authMessage"></div>
+</div>
+</div>
+
+<div class="blocked" id="blockedScreen">
+<div class="panel">
+<div class="logo">NUR AI</div>
+<h3>Аккаунт бұғатталған</h3>
+<p>Сіздің аккаунтыңыз әкімші тарапынан бұғатталды. Сіз енді жүйеге кіре алмайсыз.</p>
+</div>
+</div>
+
 <script>
 let currentChat=null;
-let lastAnswer="";
 let history=[];
+let currentUser=null;
+let sending=false;
 
 const $=id=>document.getElementById(id);
 
-function showLogin(){
-$("registerBox").style.display="none";
-$("loginBox").style.display="block";
-$("authMessage").textContent="";
-}
-function showRegister(){
-$("registerBox").style.display="block";
-$("loginBox").style.display="none";
-$("authMessage").textContent="";
-}
-
-async function api(url,body){
-const res=await fetch(url,{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-credentials:"same-origin",
-body:JSON.stringify(body)
-});
+async function api(url,body,method="POST"){
+const options={method,credentials:"same-origin",headers:{"Content-Type":"application/json"}};
+if(body!==undefined)options.body=JSON.stringify(body);
+const res=await fetch(url,options);
 const data=await res.json().catch(()=>({}));
+
+if(data.blocked || (res.status===403 && String(data.error||"").includes("бұғат"))){
+showBlocked();
+throw new Error(data.error||"Аккаунт бұғатталған");
+}
 if(!res.ok)throw new Error(data.error||"Сервер қатесі: "+res.status);
 return data;
+}
+
+function showAuth(type){
+$("authModal").style.display="flex";
+$("registerBox").style.display=type==="register"?"block":"none";
+$("loginBox").style.display=type==="login"?"block":"none";
+$("authMessage").textContent="";
+}
+function closeAuth(){$("authModal").style.display="none"}
+
+function showBlocked(){
+$("blockedScreen").style.display="flex";
+$("authModal").style.display="none";
+$("chatPage").style.display="none";
 }
 
 async function register(){
@@ -140,18 +184,12 @@ const phone=$("regPhone").value.trim();
 const password=$("regPassword").value;
 const confirm_password=$("regConfirm").value;
 const admin_code=$("adminCode").value;
-
 if(!name||!phone||!password||!confirm_password){
-$("authMessage").textContent="Барлық өрісті толтырыңыз";
-return;
-}
-if(!$("robotCheck").checked){
-$("authMessage").textContent="Робот емес екеніңізді белгілеңіз";
-return;
+$("authMessage").textContent="Барлық өрісті толтырыңыз";return;
 }
 try{
 const data=await api("/register",{name,phone,password,confirm_password,admin_code,not_robot:true});
-openChat(data);
+closeAuth();openChat(data);
 }catch(e){$("authMessage").textContent=e.message}
 }
 
@@ -160,15 +198,22 @@ const phone=$("loginPhone").value.trim();
 const password=$("loginPassword").value;
 try{
 const data=await api("/login",{phone,password});
-openChat(data);
+closeAuth();openChat(data);
 }catch(e){$("authMessage").textContent=e.message}
 }
 
 function openChat(data){
-$("authPage").style.display="none";
-$("chatPage").style.display="block";
-$("adminBadge").textContent=data.role==="admin"?"Исмат Нұрасыл — ADMIN":"Пайдаланушы: "+(data.name||"");
+currentUser=data;
+$("userInfo").textContent=data.name||"Пайдаланушы";
+$("loginButton").style.display="none";
+$("registerButton").style.display="none";
+$("logoutButton").style.display="block";
+
+const isAdmin=data.role==="admin";
+$("roleLabel").textContent=isAdmin?"ADMIN":"";
+$("adminPanel").style.display=isAdmin?"block":"none";
 loadHistory();
+if(isAdmin)loadUsers();
 }
 
 async function logout(){
@@ -185,10 +230,20 @@ $("messages").scrollTop=$("messages").scrollHeight;
 }
 
 async function sendMessage(){
+if(sending)return;
 const input=$("question");
 const text=input.value.trim();
 if(!text)return;
+
+if(!currentUser){
+showAuth("register");
+$("authMessage").textContent="Хабарлама жіберу үшін алдымен тіркеліңіз.";
+return;
+}
+
+sending=true;
 input.value="";
+input.disabled=true;
 addMessage("user",text);
 history.push({role:"user",content:text});
 
@@ -199,21 +254,23 @@ $("messages").appendChild(loading);
 
 try{
 const data=await api("/chat",{messages:history});
+const answer=data.reply||"Жауап бос келді";
+history.push({role:"assistant",content:answer});
 loading.remove();
-lastAnswer=data.reply||"Жауап бос келді";
-history.push({role:"assistant",content:lastAnswer});
-addMessage("assistant",lastAnswer);
+addMessage("assistant",answer);
 
 if(currentChat){
 await api("/chats/"+currentChat+"/messages",{role:"user",content:text});
-await api("/chats/"+currentChat+"/messages",{role:"assistant",content:lastAnswer});
+await api("/chats/"+currentChat+"/messages",{role:"assistant",content:answer});
 }
-}catch(e){
-loading.textContent="Қате: "+e.message;
-}
+}catch(e){loading.textContent="Қате: "+e.message}
+finally{sending=false;input.disabled=false;input.focus()}
 }
 
 async function newChat(){
+if(!currentUser){
+showAuth("register");return;
+}
 history=[];
 currentChat=null;
 $("messages").innerHTML="";
@@ -222,20 +279,35 @@ try{
 const data=await api("/chats",{title:"Жаңа чат"});
 currentChat=data.id;
 loadHistory();
-}catch(e){}
+}catch(e){addMessage("assistant","Қате: "+e.message)}
 }
 
 async function loadHistory(){
+if(!currentUser)return;
 try{
-const res=await fetch("/chats",{credentials:"same-origin"});
-if(!res.ok)return;
-const chats=await res.json();
+const chats=await api("/chats",undefined,"GET");
 $("history").innerHTML="";
 chats.forEach(chat=>{
-const btn=document.createElement("button");
-btn.textContent="💬 "+chat.title;
-btn.onclick=()=>openOldChat(chat.id);
-$("history").appendChild(btn);
+const item=document.createElement("div");
+item.className="chatitem";
+
+const open=document.createElement("button");
+open.className="chatopen";
+open.textContent="💬 "+chat.title;
+open.onclick=()=>openOldChat(chat.id);
+
+const rename=document.createElement("button");
+rename.className="smallbtn";
+rename.textContent="✎";
+rename.onclick=()=>renameChat(chat.id,chat.title);
+
+const del=document.createElement("button");
+del.className="smallbtn";
+del.textContent="×";
+del.onclick=()=>deleteChat(chat.id);
+
+item.append(open,rename,del);
+$("history").appendChild(item);
 });
 }catch(e){}
 }
@@ -245,8 +317,7 @@ currentChat=id;
 history=[];
 $("messages").innerHTML="";
 try{
-const res=await fetch("/chats/"+id+"/messages",{credentials:"same-origin"});
-const items=await res.json();
+const items=await api("/chats/"+id+"/messages",undefined,"GET");
 items.forEach(item=>{
 history.push({role:item.role,content:item.content});
 addMessage(item.role,item.content);
@@ -254,35 +325,64 @@ addMessage(item.role,item.content);
 }catch(e){addMessage("assistant","Чатты ашу мүмкін болмады")}
 }
 
-function startVoice(){
-const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!Speech){alert("Бұл браузерде дауыс тану қолжетімсіз");return}
-const recognition=new Speech();
-recognition.lang="kk-KZ";
-recognition.onresult=e=>{
-$("question").value=e.results[0][0].transcript;
-};
-recognition.onerror=()=>alert("Дауыс тану қатесі");
-recognition.start();
+async function renameChat(id,oldTitle){
+const title=prompt("Жаңа чат атауы:",oldTitle);
+if(!title||!title.trim())return;
+try{
+await api("/chats/"+id,{title:title.trim()},"PATCH");
+loadHistory();
+}catch(e){alert(e.message)}
 }
 
-function speakLast(){
-if(!lastAnswer){alert("Әзірге оқитын жауап жоқ");return}
-speechSynthesis.cancel();
-const utterance=new SpeechSynthesisUtterance(lastAnswer);
-utterance.lang="kk-KZ";
-speechSynthesis.speak(utterance);
+async function deleteChat(id){
+if(!confirm("Осы чатты өшіресіз бе?"))return;
+try{
+await api("/chats/"+id,{},"DELETE");
+if(String(currentChat)===String(id)){
+currentChat=null;history=[];
+$("messages").innerHTML="";
+addMessage("assistant","Чат өшірілді.");
+}
+loadHistory();
+}catch(e){alert(e.message)}
+}
+
+async function loadUsers(){
+try{
+const users=await api("/admin/users",undefined,"GET");
+$("usersList").innerHTML="";
+users.forEach(user=>{
+const row=document.createElement("div");
+row.className="adminUser";
+const name=document.createElement("span");
+name.textContent=(user.name||"Пайдаланушы")+" — "+(user.phone||"");
+const btn=document.createElement("button");
+btn.className=user.is_blocked?"success":"danger";
+btn.textContent=user.is_blocked?"Бұғаттан шығару":"Бұғаттау";
+btn.onclick=()=>toggleBlock(user.id,user.is_blocked);
+row.append(name,btn);
+$("usersList").appendChild(row);
+});
+}catch(e){$("usersList").textContent="Тізімді жүктеу мүмкін болмады."}
+}
+
+async function toggleBlock(id,isBlocked){
+if(!confirm(isBlocked?"Бұғаттан шығару керек пе?":"Пайдаланушыны бұғаттау керек пе?"))return;
+try{
+await api("/admin/users/"+id+"/"+(isBlocked?"unblock":"block"),{});
+loadUsers();
+}catch(e){alert(e.message)}
 }
 
 async function checkSession(){
 try{
 const res=await fetch("/me",{credentials:"same-origin"});
-if(res.ok){
-const data=await res.json();
-openChat(data);
-}
+const data=await res.json().catch(()=>({}));
+if(data.blocked){showBlocked();return}
+if(res.ok)openChat(data);
 }catch(e){}
 }
+
 checkSession();
 </script>
 </body>
