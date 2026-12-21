@@ -387,11 +387,3 @@ if __name__ == "__main__":
         host="0.0.0.0",
         port=int(os.environ.get("PORT", 5000))
     )
-        return jsonify({"reply": result["choices"][0]["message"]["content"]})
-
-    except Exception as error:
-        print("SERVER ERROR:", str(error))
-        return jsonify({"reply": "Сервер қатесі: " + str(error)}), 500
-
-if __name__ == "__main__":
-    app.run()
