@@ -427,9 +427,12 @@ def chat():
 
         return jsonify({"reply": answer})
 
-    except requests.RequestException:
+    except requests.RequestException as e:
         app.logger.exception("GROQ ERROR")
-        return error("AI серверіне қосылу мүмкін болмады", 502)
+        if e.response is not None:
+            app.logger.error("Groq status: %s", e.response.status_code)
+            app.logger.error("Groq response: %s", e.response.text[:2000])
+        return error("AI серверіне қосылу мүмкін болмады. Render Logs бөлімін тексеріңіз.", 502)
 
     except (KeyError, IndexError, ValueError):
         app.logger.exception("AI RESPONSE ERROR")
