@@ -3,237 +3,408 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NUR AI</title>
+<title>NUR AI — Жасанды интеллект</title>
 <style>
+:root {
+  --bg:#090b12;--panel:#111522;--panel2:#171c2b;
+  --gold:#e8bd69;--gold2:#f5d99d;--text:#f4f5f8;
+  --muted:#9299aa;--border:rgba(255,255,255,.09);
+  --danger:#ff6868;--green:#54d6a0;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top,#123b70,#061226 70%);color:white;font-family:Arial,sans-serif;min-height:100vh}
+body{margin:0;background:radial-gradient(circle at 50% -20%,#26304b 0,#090b12 55%);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}
 button{cursor:pointer}
-.page{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:15px}
-.panel{width:100%;max-width:1100px;background:#0b1d36;border:1px solid #2678b7;border-radius:24px;box-shadow:0 0 35px #087bff44;padding:30px}
-h1,h2{color:#55caff}
-input{background:#07172c;border:1px solid #278ed0;color:white;padding:14px;border-radius:12px;width:100%;font-size:15px;outline:none;margin:8px 0}
-.primary{background:linear-gradient(90deg,#087bdb,#18baff);border:0;color:white;padding:14px 22px;border-radius:12px;font-weight:bold;width:100%;margin-top:12px}
-.switch{background:none;border:0;color:#55caff;margin-top:15px}
 .hidden{display:none!important}
-#success{position:fixed;inset:0;background:#041225ed;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center}
-.success-card{background:#102c4b;border:1px solid #55caff;border-radius:25px;padding:35px;max-width:420px;margin:15px;box-shadow:0 0 35px #168bff66}
-.success-card h1{font-size:27px}
-#chatPage{min-height:100vh;padding:15px;display:flex;justify-content:center;align-items:center}
-.chatbox{width:100%;max-width:1150px;height:94vh;background:#0b1d36;border:1px solid #2678b7;border-radius:23px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 35px #087bff44}
-header{padding:12px 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #23466b}
-header h2{margin:0}
-.logo{width:48px;height:48px;filter:drop-shadow(0 0 9px #168bff)}
-.welcome{text-align:center;padding:15px 10px 5px}
-.welcome h1{margin:5px}
-.welcome p{color:#b9d7f2}
-#messages{flex:1;overflow-y:auto;padding:15px 22px}
-.message{padding:13px 17px;margin:12px 0;border-radius:15px;max-width:82%;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-.user{background:#087bdb;margin-left:auto}
-.bot{background:#173452;border:1px solid #28618b}
-.suggestions{padding:10px 15px;display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
-.suggestions button{background:#142f50;border:1px solid #278ed0;color:white;border-radius:20px;padding:11px 14px}
-.suggestions button:hover{background:#087bdb}
-.input-area{display:flex;gap:10px;padding:12px 15px;border-top:1px solid #23466b}
-.input-area input{flex:1;margin:0;min-width:0}
-.send{background:#078ce5;color:white;border:0;border-radius:12px;padding:0 20px}
-footer{text-align:center;color:#829bb5;font-size:12px;padding:8px}
-@media(max-width:600px){.panel{padding:22px}.chatbox{height:96vh}.message{max-width:92%}.input-area{padding:9px}.send{padding:0 13px}}
+.logo{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:800;letter-spacing:2px}
+.logo-icon{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#f6d99c,#b8893d);color:#17120b;display:grid;place-items:center;font-size:23px;font-weight:900}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+.auth-page{min-height:100vh;display:grid;place-items:center;padding:24px}
+.auth-card{width:100%;max-width:440px;background:rgba(17,21,34,.94);border:1px solid var(--border);border-radius:25px;padding:34px;box-shadow:0 25px 100px #0008}
+.auth-card .logo{justify-content:center;margin-bottom:25px}
+.auth-card h1{text-align:center;font-size:27px;margin:10px 0}
+.auth-card p{text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
+.tabs{display:flex;background:#090d17;padding:5px;border-radius:12px;margin:25px 0}
+.tabs button{flex:1;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:9px}
+.tabs button.active{background:var(--panel2);color:var(--gold)}
+.field{margin:14px 0}
+.field label{display:block;color:#b6bdcc;font-size:13px;margin-bottom:8px}
+.field input{width:100%;padding:14px 15px;border-radius:11px;background:#090d17;border:1px solid var(--border);color:white;outline:none}
+.field input:focus{border-color:var(--gold)}
+.primary{width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(120deg,#f2d493,#bd914c);color:#17120b;font-weight:800;margin-top:12px}
+.primary:hover{filter:brightness(1.08)}
+.message{font-size:13px;text-align:center;margin-top:14px;color:var(--danger);min-height:18px}
+.privacy{font-size:11px!important;margin-top:20px}
+.app{min-height:100vh;display:flex}
+.sidebar{width:245px;background:#0d111c;border-right:1px solid var(--border);padding:23px 17px;display:flex;flex-direction:column;flex-shrink:0}
+.sidebar .logo{font-size:20px;margin-bottom:35px}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#aab1c1;padding:14px;border-radius:12px;text-align:left;margin:4px 0}
+.nav-btn:hover,.nav-btn.active{background:#1a2030;color:var(--gold)}
+.profile{margin-top:auto;border-top:1px solid var(--border);padding-top:17px}
+.profile-name{font-size:14px;font-weight:700;margin-bottom:5px}
+.small-btn{border:1px solid var(--border);background:#171c2b;color:#cbd0db;padding:9px 12px;border-radius:9px;margin-top:10px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:100vh}
+.topbar{height:72px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 30px}
+.topbar h2{font-size:16px;font-weight:600}
+.status{color:var(--green);font-size:12px}
+.content{width:100%;max-width:1000px;margin:0 auto;padding:30px;flex:1}
+.welcome{text-align:center;margin:40px auto 30px}
+.welcome h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px}
+.welcome p{color:var(--muted);line-height:1.7}
+.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:650px;margin:25px auto}
+.suggestion{background:var(--panel);border:1px solid var(--border);color:#dce0e9;padding:16px;border-radius:13px;text-align:left}
+.suggestion:hover{border-color:var(--gold);color:var(--gold)}
+.chat-area{max-width:800px;margin:0 auto}
+.chat-box{display:flex;flex-direction:column;gap:18px;padding-bottom:20px}
+.bubble{max-width:85%;padding:15px 18px;border-radius:17px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{align-self:flex-end;background:#5b482c;color:#fff1d6;border-bottom-right-radius:5px}
+.assistant{align-self:flex-start;background:#171d2b;border:1px solid var(--border);border-bottom-left-radius:5px}
+.input-wrap{position:sticky;bottom:0;background:linear-gradient(transparent,#090b12 20%);padding:20px 0 10px}
+.chat-form{display:flex;gap:10px;background:#151a28;border:1px solid var(--border);padding:9px;border-radius:16px}
+.chat-form input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:10px}
+.send{width:45px;height:45px;border:0;border-radius:12px;background:var(--gold);color:#16120a;font-size:20px}
+.note{text-align:center;color:#727b8e;font-size:11px;margin-top:10px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:20px;margin-bottom:18px}
+.panel h3{margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat strong{display:block;font-size:30px;color:var(--gold);margin-top:10px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:550px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--gold);font-weight:600}
+.action{padding:8px 11px;border-radius:8px;border:1px solid var(--border);background:#20283a;color:white}
+.action.danger{color:#ff8585}
+.chat-record{padding:15px;border-bottom:1px solid var(--border);line-height:1.6}
+.chat-record b{color:var(--gold)}
+.mobile-menu{display:none}
+@media(max-width:750px){
+ .sidebar{width:65px;padding:15px 8px}
+ .sidebar .logo{font-size:0;justify-content:center}
+ .sidebar .logo-icon{width:43px}
+ .nav-btn{justify-content:center;font-size:0;padding:14px 5px}
+ .nav-btn span{font-size:19px}
+ .profile-name,.profile .muted{display:none}
+ .small-btn{font-size:0;width:100%}
+ .small-btn:after{content:"↪";font-size:17px}
+ .content{padding:18px 13px}
+ .topbar{padding:0 16px}
+ .stats{grid-template-columns:1fr}
+ .suggestions{grid-template-columns:1fr}
+ .auth-card{padding:25px 19px}
+}
 </style>
 </head>
 <body>
 
-<!-- ТІРКЕЛУ / КІРУ -->
-<div class="page" id="authPage">
- <div class="panel" style="max-width:430px;text-align:center">
-  <svg class="logo" viewBox="0 0 100 100">
-   <path d="M50 82C36 70 19 70 7 75V31C25 23 40 28 50 39Z" fill="#168bff" stroke="#b9edff" stroke-width="3"/>
-   <path d="M50 82C64 70 81 70 93 75V31C75 23 60 28 50 39Z" fill="#168bff" stroke="#b9edff" stroke-width="3"/>
-   <path d="M50 39V82" stroke="white" stroke-width="3"/>
-   <path d="M50 4C39 4 32 13 32 24C32 34 40 39 43 47H57C60 39 68 34 68 24C68 13 61 4 50 4Z" fill="#ffe36e"/>
-   <path d="M43 51H57M44 57H56" stroke="#ffe36e" stroke-width="4"/>
-  </svg>
-  <h1>NUR AI</h1>
-  <p style="color:#b9d7f2">Сенің ақылды көмекшің</p>
-
-  <div id="registerForm">
-   <h2>Тіркелу</h2>
-   <input id="regName" placeholder="Атың">
-   <input id="regEmail" type="email" placeholder="Email">
-   <input id="regPassword" type="password" placeholder="Құпиясөз">
-   <button class="primary" onclick="register()">Тіркелу</button>
-   <button class="switch" onclick="showLogin()">Аккаунтың бар ма? Кіру</button>
+<section class="auth-page" id="authPage">
+ <div class="auth-card">
+  <div class="logo"><div class="logo-icon">N</div><span>NUR <span class="gold">AI</span></span></div>
+  <h1>Қош келдіңіз!</h1>
+  <p>Білім мен мүмкіндіктер әлеміне қош келдіңіз.</p>
+  <div class="tabs">
+   <button id="loginTab" class="active" type="button">Кіру</button>
+   <button id="registerTab" type="button">Тіркелу</button>
   </div>
 
-  <div id="loginForm" class="hidden">
-   <h2>Жүйеге кіру</h2>
-   <input id="loginEmail" type="email" placeholder="Email">
-   <input id="loginPassword" type="password" placeholder="Құпиясөз">
-   <button class="primary" onclick="login()">Кіру</button>
-   <button class="switch" onclick="showRegister()">Тіркелу</button>
+  <form id="loginForm">
+   <div class="field"><label>Телефон нөмірі</label><input id="loginPhone" type="tel" placeholder="+7 700 000 00 00" required></div>
+   <div class="field"><label>Құпиясөз</label><input id="loginPassword" type="password" required placeholder="Құпиясөз"></div>
+   <button class="primary" type="submit">Жүйеге кіру</button>
+  </form>
+
+  <form id="registerForm" class="hidden">
+   <div class="field"><label>Атыңыз</label><input id="firstName" required placeholder="Атыңыз"></div>
+   <div class="field"><label>Тегіңіз</label><input id="lastName" required placeholder="Тегіңіз"></div>
+   <div class="field"><label>Телефон нөмірі</label><input id="registerPhone" type="tel" required placeholder="+7 700 000 00 00"></div>
+   <div class="field"><label>Құпиясөз (кемінде 8 таңба)</label><input id="registerPassword" type="password" minlength="8" required placeholder="Құпиясөз"></div>
+   <div class="field"><label>Админ коды (міндетті емес)</label><input id="adminCode" type="password" placeholder="Қарапайым қолданушы бос қалдырады"></div>
+   <button class="primary" type="submit">Тіркелу</button>
+  </form>
+  <div class="message" id="authMessage"></div>
+  <p class="privacy">Тіркелу арқылы чат тарихы сақталатынын және оған уәкілетті админ қол жеткізе алатынын түсінесіз.</p>
+ </div>
+</section>
+
+<section class="app hidden" id="appPage">
+ <aside class="sidebar">
+  <div class="logo"><div class="logo-icon">N</div>NUR <span class="gold">AI</span></div>
+  <button class="nav-btn active" id="chatNav" onclick="showPage('chat')"><span>✦</span> Жаңа чат</button>
+  <button class="nav-btn hidden" id="adminNav" onclick="showPage('admin')"><span>⚙</span> Админ панелі</button>
+  <div class="profile">
+   <div class="profile-name" id="profileName">Қолданушы</div>
+   <div class="muted" id="profileRole">Қолданушы</div>
+   <button class="small-btn" onclick="logout()">Шығу</button>
   </div>
-  <p id="authError" style="color:#ff8b8b"></p>
- </div>
-</div>
+ </aside>
 
-<!-- ҚҰТТЫҚТАУ -->
-<div id="success" class="hidden">
- <div class="success-card">
-  <div style="font-size:55px">🎉</div>
-  <h1>Құттықтаймыз!</h1>
-  <p>Сіз NUR AI жүйесіне сәтті тіркелдіңіз!</p>
-  <p style="color:#9acfff">Ақылды көмекшіңіз дайын!</p>
- </div>
-</div>
-
-<!-- ЧАТ -->
-<div id="chatPage" class="hidden">
- <div class="chatbox">
-  <header>
-   <svg class="logo" viewBox="0 0 100 100">
-    <path d="M50 82C36 70 19 70 7 75V31C25 23 40 28 50 39Z" fill="#168bff" stroke="#b9edff" stroke-width="3"/>
-    <path d="M50 82C64 70 81 70 93 75V31C75 23 60 28 50 39Z" fill="#168bff" stroke="#b9edff" stroke-width="3"/>
-    <path d="M50 39V82" stroke="white" stroke-width="3"/>
-    <path d="M50 4C39 4 32 13 32 24C32 34 40 39 43 47H57C60 39 68 34 68 24C68 13 61 4 50 4Z" fill="#ffe36e"/>
-    <path d="M43 51H57M44 57H56" stroke="#ffe36e" stroke-width="4"/>
-   </svg>
-   <h2>NUR AI</h2>
-   <span style="margin-left:auto;color:#55caff">● Онлайн</span>
+ <main class="main">
+  <header class="topbar">
+   <h2 id="pageTitle">NUR AI — Жасанды интеллект</h2>
+   <div class="status">● Жүйе белсенді</div>
   </header>
 
-  <div class="welcome" id="welcome">
-   <h1>Сәлем! Қалайсың?</h1>
-   <p>Мен NUR AI — сенің ақылды көмекшіңмін. Бүгін не істегің келеді?</p>
-  </div>
+  <section class="content" id="chatPage">
+   <div class="welcome" id="welcome">
+    <h1>Сәлем! Мен <span class="gold">NUR AI</span></h1>
+    <p>Сұрағыңды қой. Мен саған көмектесуге дайынмын.</p>
+   </div>
+   <div class="chat-area">
+    <div class="chat-box" id="chatBox"></div>
+    <div class="input-wrap">
+     <form class="chat-form" id="chatForm">
+      <input id="question" autocomplete="off" placeholder="NUR AI-ға сұрақ қой..." required>
+      <button class="send" id="sendBtn" type="submit">➤</button>
+     </form>
+     <div class="note">NUR AI кейде қателесуі мүмкін. Маңызды ақпаратты тексеріңіз.</div>
+    </div>
+   </div>
+   <div class="suggestions" id="suggestions">
+    <button class="suggestion" onclick="askSuggestion('Маған Python тілін үйрет')">⌨ Python тілін үйрену</button>
+    <button class="suggestion" onclick="askSuggestion('Маған робототехника жобасын ұсын')">🤖 Робототехника</button>
+    <button class="suggestion" onclick="askSuggestion('Ағылшын тілін үйренуге көмектес')">🌍 Ағылшын тілі</button>
+    <button class="suggestion" onclick="askSuggestion('Маған қызықты идея ұсын')">💡 Жаңа идеялар</button>
+   </div>
+  </section>
 
-  <div id="messages"></div>
-
-  <div class="suggestions" id="suggestionArea">
-   <button onclick="quickAsk('Сабаққа көмектес')">📚 Сабаққа көмектес</button>
-   <button onclick="quickAsk('Маған идея ұсын')">💡 Идея ұсын</button>
-   <button onclick="quickAsk('Бағдарлама жаз')">💻 Бағдарлама жаз</button>
-   <button onclick="quickAsk('Қызықты мәлімет айт')">🌍 Қызықты мәлімет</button>
-   <button onclick="quickAsk('Мәтін жаз')">✍️ Мәтін жаз</button>
-   <button onclick="quickAsk('Есеп шығар')">🧮 Есеп шығар</button>
-   <button onclick="quickAsk('Робототехника туралы айт')">🤖 Робототехника</button>
-   <button onclick="quickAsk('Ағылшын тілін үйрет')">🇬🇧 Ағылшын тілі</button>
-  </div>
-
-  <div class="input-area">
-   <input id="chatInput" placeholder="NUR AI-ға хабарлама жаз..." onkeydown="if(event.key==='Enter')sendMessage()">
-   <button class="send" onclick="sendMessage()">Жіберу ➤</button>
-  </div>
-  <footer>AI жауаптарында қате болуы мүмкін. Маңызды ақпаратты тексеріңіз.</footer>
- </div>
-</div>
+  <section class="content hidden" id="adminPage">
+   <h2 class="gold">⚙ NUR AI — Админ панелі</h2>
+   <div class="stats">
+    <div class="panel stat">Қолданушылар<strong id="totalUsers">0</strong></div>
+    <div class="panel stat">Чат саны<strong id="totalChats">0</strong></div>
+    <div class="panel stat">Бұғатталған<strong id="totalBlocked">0</strong></div>
+   </div>
+   <div class="panel">
+    <h3>Қолданушылар</h3>
+    <div class="table-wrap">
+     <table><thead><tr><th>Аты-жөні</th><th>Телефон</th><th>Күні</th><th>Күйі</th><th>Әрекет</th></tr></thead>
+     <tbody id="usersTable"><tr><td colspan="5">Жүктелуде...</td></tr></tbody></table>
+    </div>
+   </div>
+   <div class="panel">
+    <h3>Чат тарихы</h3>
+    <div id="chatsList">Жүктелуде...</div>
+   </div>
+  </section>
+ </main>
+</section>
 
 <script>
-const usersKey="nur_ai_users";
-const sessionKey="nur_ai_current";
-let chatHistory=[];
+const $ = id => document.getElementById(id);
+let isAdmin = false;
+let chatHistory = [];
 
-function getUsers(){
- try{return JSON.parse(localStorage.getItem(usersKey)||"[]")}
- catch(e){return []}
+function showMessage(text, error=true) {
+  $("authMessage").textContent = text;
+  $("authMessage").style.color = error ? "var(--danger)" : "var(--green)";
 }
-function showLogin(){
- document.getElementById("registerForm").classList.add("hidden");
- document.getElementById("loginForm").classList.remove("hidden");
- document.getElementById("authError").textContent="";
-}
-function showRegister(){
- document.getElementById("loginForm").classList.add("hidden");
- document.getElementById("registerForm").classList.remove("hidden");
- document.getElementById("authError").textContent="";
-}
-function register(){
- const name=document.getElementById("regName").value.trim();
- const email=document.getElementById("regEmail").value.trim().toLowerCase();
- const password=document.getElementById("regPassword").value;
- const error=document.getElementById("authError");
 
- if(!name||!email||!password){error.textContent="Барлық өрісті толтыр!";return}
- if(password.length<6){error.textContent="Құпиясөз кемінде 6 таңба болсын.";return}
-
- const users=getUsers();
- if(users.some(u=>u.email===email)){error.textContent="Бұл email тіркелген. Жүйеге кір.";return}
-
- users.push({name,email,password});
- localStorage.setItem(usersKey,JSON.stringify(users));
- localStorage.setItem(sessionKey,JSON.stringify({name,email}));
-
- document.getElementById("authPage").classList.add("hidden");
- document.getElementById("success").classList.remove("hidden");
-
- setTimeout(()=>{
-  document.getElementById("success").classList.add("hidden");
-  openChat();
- },2500);
+function switchTab(tab) {
+  const login = tab === "login";
+  $("loginForm").classList.toggle("hidden", !login);
+  $("registerForm").classList.toggle("hidden", login);
+  $("loginTab").classList.toggle("active", login);
+  $("registerTab").classList.toggle("active", !login);
+  showMessage("");
 }
-function login(){
- const email=document.getElementById("loginEmail").value.trim().toLowerCase();
- const password=document.getElementById("loginPassword").value;
- const user=getUsers().find(u=>u.email===email&&u.password===password);
+$("loginTab").onclick = () => switchTab("login");
+$("registerTab").onclick = () => switchTab("register");
 
- if(!user){
-  document.getElementById("authError").textContent="Email немесе құпиясөз қате.";
-  return;
- }
- localStorage.setItem(sessionKey,JSON.stringify({name:user.name,email:user.email}));
- openChat();
-}
-function openChat(){
- document.getElementById("authPage").classList.add("hidden");
- document.getElementById("success").classList.add("hidden");
- document.getElementById("chatPage").classList.remove("hidden");
-}
-function hideSuggestions(){
- document.getElementById("suggestionArea").classList.add("hidden");
- document.getElementById("welcome").classList.add("hidden");
-}
-function quickAsk(q){
- document.getElementById("chatInput").value=q;
- sendMessage();
-}
-function addMessage(text,type){
- const box=document.getElementById("messages");
- const div=document.createElement("div");
- div.className="message "+type;
- div.textContent=text;
- box.appendChild(div);
- box.scrollTop=box.scrollHeight;
- return div;
-}
-async function sendMessage(){
- const input=document.getElementById("chatInput");
- const text=input.value.trim();
- if(!text)return;
-
- hideSuggestions();
- input.value="";
- addMessage(text,"user");
- chatHistory.push({role:"user",content:text});
- const loading=addMessage("NUR AI ойланып жатыр...","bot");
-
- try{
-  const response=await fetch("/chat",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({messages:chatHistory})
+async function api(url, options={}) {
+  const response = await fetch(url, {
+    credentials:"same-origin",
+    ...options,
+    headers:{"Content-Type":"application/json", ...(options.headers || {})}
   });
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.reply||"Сервер қатесі");
-  loading.textContent=data.reply;
-  chatHistory.push({role:"assistant",content:data.reply});
- }catch(error){
-  loading.textContent="Қате: "+error.message;
- }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || data.message || "Сервер қатесі.");
+  return data;
 }
 
-// Бұрын тіркелген қолданушыны автоматты кіргізу
-try{
- const current=JSON.parse(localStorage.getItem(sessionKey)||"null");
- if(current)openChat();
-}catch(e){}
+$("registerForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  showMessage("Тіркелу орындалуда...", false);
+  try {
+    const data = await api("/register", {
+      method:"POST",
+      body:JSON.stringify({
+        first_name:$("firstName").value.trim(),
+        last_name:$("lastName").value.trim(),
+        phone:$("registerPhone").value.trim(),
+        password:$("registerPassword").value,
+        admin_code:$("adminCode").value
+      })
+    });
+    isAdmin = !!data.is_admin;
+    showMessage("Құттықтаймыз! Сіз NUR AI жүйесіне сәтті тіркелдіңіз!", false);
+    await openApp();
+  } catch(err) { showMessage(err.message); }
+});
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  showMessage("Жүйеге кіру...", false);
+  try {
+    const data = await api("/login", {
+      method:"POST",
+      body:JSON.stringify({
+        phone:$("loginPhone").value.trim(),
+        password:$("loginPassword").value
+      })
+    });
+    isAdmin = !!data.is_admin;
+    await openApp();
+  } catch(err) { showMessage(err.message); }
+});
+
+async function openApp() {
+  const me = await api("/me");
+  isAdmin = !!me.is_admin;
+  $("authPage").classList.add("hidden");
+  $("appPage").classList.remove("hidden");
+  $("profileName").textContent = me.first_name + " " + me.last_name;
+  $("profileRole").textContent = isAdmin ? "Администратор" : "Қолданушы";
+  $("adminNav").classList.toggle("hidden", !isAdmin);
+  showPage("chat");
+}
+
+async function checkSession() {
+  try { await openApp(); } catch(e) {}
+}
+
+function showPage(page) {
+  const admin = page === "admin" && isAdmin;
+  $("chatPage").classList.toggle("hidden", admin);
+  $("adminPage").classList.toggle("hidden", !admin);
+  $("chatNav").classList.toggle("active", !admin);
+  $("adminNav").classList.toggle("active", admin);
+  $("pageTitle").textContent = admin ? "Админ панелі" : "NUR AI — Жасанды интеллект";
+  if (admin) loadAdmin();
+}
+
+async function logout() {
+  try { await api("/logout", {method:"POST",body:"{}"}); } catch(e) {}
+  location.reload();
+}
+
+function addBubble(text, role) {
+  const div = document.createElement("div");
+  div.className = "bubble " + role;
+  div.textContent = text;
+  $("chatBox").appendChild(div);
+  div.scrollIntoView({behavior:"smooth",block:"end"});
+}
+
+async function sendQuestion(text) {
+  if (!text.trim()) return;
+  $("welcome").classList.add("hidden");
+  $("suggestions").classList.add("hidden");
+  $("question").value = "";
+  addBubble(text, "user");
+  chatHistory.push({role:"user",content:text});
+  $("sendBtn").disabled = true;
+  $("sendBtn").textContent = "…";
+  const waiting = document.createElement("div");
+  waiting.className = "bubble assistant";
+  waiting.textContent = "NUR AI жауап дайындауда...";
+  $("chatBox").appendChild(waiting);
+
+  try {
+    const data = await api("/chat", {
+      method:"POST",
+      body:JSON.stringify({messages:chatHistory})
+    });
+    waiting.remove();
+    const answer = data.reply || "Жауап алынбады.";
+    chatHistory.push({role:"assistant",content:answer});
+    addBubble(answer,"assistant");
+  } catch(err) {
+    waiting.remove();
+    addBubble(err.message,"assistant");
+    if (err.message.includes("кіріңіз") || err.message.includes("бұғатталған")) {
+      setTimeout(() => location.reload(), 1500);
+    }
+  } finally {
+    $("sendBtn").disabled = false;
+    $("sendBtn").textContent = "➤";
+    $("question").focus();
+  }
+}
+
+$("chatForm").addEventListener("submit", e => {
+  e.preventDefault();
+  sendQuestion($("question").value);
+});
+function askSuggestion(text) { sendQuestion(text); }
+
+async function loadAdmin() {
+  try {
+    const [stats, users, chats] = await Promise.all([
+      api("/admin/stats"), api("/admin/users"), api("/admin/chats")
+    ]);
+    $("totalUsers").textContent = stats.users;
+    $("totalChats").textContent = stats.chats;
+    $("totalBlocked").textContent = stats.blocked;
+
+    $("usersTable").replaceChildren();
+    users.forEach(user => {
+      const tr = document.createElement("tr");
+      const name = document.createElement("td");
+      name.textContent = user.first_name + " " + user.last_name + (user.is_admin ? " (Админ)" : "");
+      const phone = document.createElement("td");
+      phone.textContent = user.phone;
+      const date = document.createElement("td");
+      date.textContent = user.created_at || "";
+      const status = document.createElement("td");
+      status.textContent = user.is_blocked ? "Бұғатталған" : "Белсенді";
+      const action = document.createElement("td");
+      if (!user.is_admin) {
+        const btn = document.createElement("button");
+        btn.className = "action " + (user.is_blocked ? "" : "danger");
+        btn.textContent = user.is_blocked ? "Ашу" : "Бұғаттау";
+        btn.onclick = () => changeBlock(user.id, !user.is_blocked);
+        action.appendChild(btn);
+      } else action.textContent = "—";
+      [name,phone,date,status,action].forEach(td => tr.appendChild(td));
+      $("usersTable").appendChild(tr);
+    });
+
+    $("chatsList").replaceChildren();
+    chats.forEach(chat => {
+      const record = document.createElement("div");
+      record.className = "chat-record";
+      const who = document.createElement("div");
+      who.textContent = chat.first_name + " " + chat.last_name + " · " + chat.phone + " · " + (chat.created_at || "");
+      const question = document.createElement("p");
+      const qTitle = document.createElement("b");
+      qTitle.textContent = "Сұрақ: ";
+      question.append(qTitle, document.createTextNode(chat.question));
+      const answer = document.createElement("p");
+      const aTitle = document.createElement("b");
+      aTitle.textContent = "Жауап: ";
+      answer.append(aTitle, document.createTextNode(chat.answer));
+      record.append(who, question, answer);
+      $("chatsList").appendChild(record);
+    });
+    if (!chats.length) $("chatsList").textContent = "Әзірге чат жоқ.";
+  } catch(err) {
+    $("usersTable").textContent = err.message;
+    $("chatsList").textContent = err.message;
+  }
+}
+
+async function changeBlock(id, block) {
+  const action = block ? "бұғаттауды" : "бұғаттан шығаруды";
+  if (!confirm("Қолданушыны " + action + " растайсыз ба?")) return;
+  try {
+    await api("/admin/" + (block ? "block/" : "unblock/") + id, {
+      method:"POST", body:"{}"
+    });
+    await loadAdmin();
+  } catch(err) { alert(err.message); }
+}
+
+checkSession();
 </script>
 </body>
 </html>
